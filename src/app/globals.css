@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 
+           shadow-lg backdrop-blur-sm transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:border-neutral-700 hover:bg-neutral-900/80;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-neutral-700 
+           bg-neutral-800/60 px-3 py-1 text-xs font-medium text-neutral-300;
+  }
+
+  .skeleton {
+    @apply animate-skeleton-pulse rounded-lg bg-neutral-800;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 
+           bg-clip-text text-transparent;
+  }
+}
