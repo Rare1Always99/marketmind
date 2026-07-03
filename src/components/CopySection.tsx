@@ -1,9 +1,8 @@
-"use client"
-
-import { useState } from "react"
-import { motion } from "framer-motion"
-import type { Copywriting } from "@/types"
-import { Card } from "./ui/Card"
+"use client";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import type { Copywriting } from "@/types";
+import { Card } from "./ui/Card";
 
 interface CopySectionProps {
   data: Copywriting

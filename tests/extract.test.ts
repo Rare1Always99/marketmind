@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect } from "vitest";
 
 function extractJSON(text: string): string {
   const jsonMatch = text.match(/\{[\s\S]*\}/)

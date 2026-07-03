@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server"
-import { InputPayloadSchema } from "@/lib/schemas"
-import { generateMarketingStrategy } from "@/lib/ai"
+import { NextRequest, NextResponse } from "next/server";
+import { InputPayloadSchema } from "@/lib/schemas";
+import { generateMarketingStrategy } from "@/lib/ai";
 
 const RATE_LIMIT_WINDOW = 60_000
 const MAX_REQUESTS_PER_WINDOW = 10
@@ -63,8 +63,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     const message =
       error instanceof Error
-        ? error.name === "AbortError"
-          ? "Request timed out after 25 seconds"
+        ? error.name === "AbortError" ?"Request timed out after 25 seconds"
           : error.message
         : "Internal server error"
     const status = error instanceof Error && error.name === "AbortError" ? 504 : 500

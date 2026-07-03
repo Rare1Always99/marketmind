@@ -1,8 +1,7 @@
-"use client"
-
-import { clsx } from "clsx"
-import { motion } from "framer-motion"
-import type { HTMLAttributes, ReactNode } from "react"
+"use client";
+import { clsx } from "clsx";
+import { motion } from "framer-motion";
+import type { HTMLAttributes, ReactNode } from "react";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode

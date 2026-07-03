@@ -1,7 +1,6 @@
-"use client"
-
-import type { TargetAudience } from "@/types"
-import { Card } from "./ui/Card"
+"use client";
+import type { TargetAudience } from "@/types";
+import { Card } from "./ui/Card";
 
 interface AudienceSectionProps {
   data: TargetAudience

@@ -1,7 +1,7 @@
-import OpenAI from "openai"
-import { z } from "zod"
-import { MarketingStrategySchema } from "./schemas"
-import type { ToneOfVoice, PlatformFocus, MarketingStrategy } from "@/types"
+import OpenAI from "openai";
+
+import { MarketingStrategySchema } from "./schemas";
+import type { ToneOfVoice, PlatformFocus, MarketingStrategy } from "@/types";
 
 const SYSTEM_PROMPT = `You are MarketMind, an elite AI marketing strategist. You generate complete, data-driven marketing strategies from minimal product briefs.
 

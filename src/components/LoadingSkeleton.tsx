@@ -1,7 +1,6 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { Card } from "./ui/Card"
+"use client";
+import { motion } from "framer-motion";
+import { Card } from "./ui/Card";
 
 function SkeletonBlock({ className = "" }: { className?: string }) {
   return <div className={`skeleton ${className}`} />

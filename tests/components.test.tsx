@@ -1,7 +1,7 @@
-import { describe, it, expect } from "vitest"
-import { render, screen } from "@testing-library/react"
-import { CopySection } from "../src/components/CopySection"
-import type { Copywriting } from "../src/types"
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { CopySection } from "../src/components/CopySection";
+import type { Copywriting } from "../src/types";
 
 const mockCopywriting: Copywriting = {
   hooks: [
