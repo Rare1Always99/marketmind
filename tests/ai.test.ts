@@ -1,7 +1,6 @@
-import { describe, it, expect } from "vitest"
-import { MarketingStrategySchema, InputPayloadSchema } from "../src/lib/schemas"
-
-describe("InputPayloadSchema", () => {
+import { describe, it, expect } from "vitest";
+import { MarketingStrategySchema, InputPayloadSchema } from "../src/lib/schemas";
+ describe("InputPayloadSchema", () => {
   const validPayload = {
     productBrief: "A meal-kit service delivering chef-curated recipes with pre-portioned ingredients.",
     toneOfVoice: "Professional",

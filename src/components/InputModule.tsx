@@ -1,22 +1,21 @@
-"use client"
+"use client";
+import { useState, useCallback, useRef, useEffect } from "react";
+import { clsx } from "clsx";
+import { motion } from "framer-motion";
+import type { ToneOfVoice, PlatformFocus, InputState } from "@/types";
+import { Button } from "./ui/Button";
 
-import { useState, useCallback, useRef, useEffect } from "react"
-import { clsx } from "clsx"
-import { motion } from "framer-motion"
-import type { ToneOfVoice, PlatformFocus, InputState } from "@/types"
-import { Button } from "./ui/Button"
-
-const TONE_OPTIONS: { value: ToneOfVoice; label: string; desc: string }[] = [
-  { value: "Professional", label: "Professional", desc: "Trust & authority" },
-  { value: "Playful", label: "Playful", desc: "Fun & engaging" },
-  { value: "Urgent", label: "Urgent", desc: "Scarcity & action" },
-  { value: "Luxury", label: "Luxury", desc: "Premium & exclusive" },
+const TONE_OPTIONS: { value: ToneOfVoice; label: string; desc: string; emoji: string }[] = [
+  { value: "Professional", label: "Professional", desc: "Trust & authority", emoji: "💼" },
+  { value: "Playful", label: "Playful", desc: "Fun & engaging", emoji: "🎉" },
+  { value: "Urgent", label: "Urgent", desc: "Scarcity & action", emoji: "⚡" },
+  { value: "Luxury", label: "Luxury", desc: "Premium & exclusive", emoji: "✨" },
 ]
 
-const PLATFORM_OPTIONS: { value: PlatformFocus; label: string }[] = [
-  { value: "Social Media", label: "Social Media" },
-  { value: "Email", label: "Email" },
-  { value: "Landing Page", label: "Landing Page" },
+const PLATFORM_OPTIONS: { value: PlatformFocus; label: string; icon: string }[] = [
+  { value: "Social Media", label: "Social Media", icon: "📱" },
+  { value: "Email", label: "Email", icon: "📧" },
+  { value: "Landing Page", label: "Landing Page", icon: "🖥️" },
 ]
 
 interface InputModuleProps {
@@ -26,11 +25,19 @@ interface InputModuleProps {
 
 const CHARACTER_LIMIT = 500
 
+const EXAMPLE_BRIEFS = [
+  "A meal-kit service that delivers chef-curated recipes with pre-portioned ingredients in under 30 minutes",
+  "An AI-powered fitness app that creates personalized workout plans based on your schedule and goals",
+  "A sustainable clothing brand that makes premium basics from recycled ocean plastic",
+  "A B2B SaaS tool that automates invoice processing and expense tracking for small businesses",
+]
+
 export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
   const [productBrief, setProductBrief] = useState("")
   const [toneOfVoice, setToneOfVoice] = useState<ToneOfVoice>("Professional")
   const [platformFocus, setPlatformFocus] = useState<PlatformFocus>("Landing Page")
   const [error, setError] = useState<string | null>(null)
+  const [exampleIdx, setExampleIdx] = useState(0)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const debounceRef = useRef<ReturnType<typeof setTimeout>>()
 
@@ -38,6 +45,14 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current)
     }
+  }, [])
+
+  // Rotate example placeholder
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setExampleIdx((i) => (i + 1) % EXAMPLE_BRIEFS.length)
+    }, 4000)
+    return () => clearInterval(interval)
   }, [])
 
   const validate = useCallback((text: string): string | null => {
@@ -65,6 +80,13 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
     onSubmit({ productBrief: productBrief.trim(), toneOfVoice, platformFocus })
   }, [productBrief, toneOfVoice, platformFocus, onSubmit, validate])
 
+  const handleUseExample = useCallback(() => {
+    const example = EXAMPLE_BRIEFS[exampleIdx]
+    setProductBrief(example)
+    setError(null)
+    textareaRef.current?.focus()
+  }, [exampleIdx])
+
   const charsRemaining = CHARACTER_LIMIT - productBrief.length
   const isOver = charsRemaining < 0
 
@@ -75,33 +97,47 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
       transition={{ duration: 0.5 }}
       className="mx-auto w-full max-w-2xl space-y-6"
     >
-      <div className="text-center space-y-2">
+      {/* Hero header */}
+      <div className="text-center space-y-3">
+        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-800/40 bg-indigo-950/30 px-3 py-1 text-xs text-indigo-300 mb-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse" />
+          AI-Powered Marketing Engine
+        </div>
         <h1 className="text-4xl font-bold tracking-tight gradient-text">
           MarketMind
         </h1>
-        <p className="text-neutral-500 text-sm">
-          Describe your product or service. We&apos;ll generate a complete marketing strategy.
+        <p className="text-neutral-500 text-sm max-w-md mx-auto">
+          Describe your product or service. Get a complete marketing strategy — copy, visuals, and audience — in seconds.
         </p>
       </div>
 
       <div className="card space-y-5">
+        {/* Product Brief */}
         <div className="space-y-2">
-          <label htmlFor="product-brief" className="text-sm font-medium text-neutral-300">
-            Product Brief
-          </label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="product-brief" className="text-sm font-medium text-neutral-300">
+              Product Brief
+            </label>
+            <button
+              type="button"
+              onClick={handleUseExample}
+              className="text-xs text-indigo-400/70 hover:text-indigo-300 transition-colors"
+            >
+              Use example ↗
+            </button>
+          </div>
           <textarea
             ref={textareaRef}
             id="product-brief"
             value={productBrief}
             onChange={(e) => handleChange(e.target.value)}
-            placeholder="Describe what you're marketing — e.g. a meal-kit service that delivers chef-curated recipes with pre-portioned ingredients in under 30 minutes..."
+            placeholder={EXAMPLE_BRIEFS[exampleIdx]}
             rows={4}
             maxLength={CHARACTER_LIMIT + 50}
             className={clsx(
               "w-full resize-none rounded-xl border bg-neutral-950/50 p-4 text-sm text-neutral-100 transition-colors placeholder:text-neutral-600",
               isOver
-                ? "border-red-500/50 focus:border-red-500"
-                : "border-neutral-800 focus:border-indigo-500/50"
+                ? "border-red-500/50 focus:border-red-500" :"border-neutral-800 focus:border-indigo-500/50"
             )}
             aria-describedby={error ? "brief-error" : "brief-count"}
             aria-invalid={!!error}
@@ -123,6 +159,7 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
           </div>
         </div>
 
+        {/* Tone of Voice */}
         <div className="space-y-2">
           <label className="text-sm font-medium text-neutral-300">Tone of Voice</label>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Tone of voice">
@@ -135,10 +172,10 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
                 className={clsx(
                   "rounded-xl border px-4 py-2 text-sm transition-all duration-150",
                   toneOfVoice === opt.value
-                    ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-300"
-                    : "border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-300"
+                    ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-300" :"border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-300"
                 )}
               >
+                <span className="mr-1">{opt.emoji}</span>
                 <span className="font-medium">{opt.label}</span>
                 <span className="ml-1.5 text-xs opacity-60">— {opt.desc}</span>
               </button>
@@ -146,6 +183,7 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
           </div>
         </div>
 
+        {/* Platform Focus */}
         <div className="space-y-2">
           <label className="text-sm font-medium text-neutral-300">Platform Focus</label>
           <div className="flex gap-2" role="radiogroup" aria-label="Platform focus">
@@ -158,10 +196,10 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
                 className={clsx(
                   "rounded-xl border px-4 py-2 text-sm transition-all duration-150",
                   platformFocus === opt.value
-                    ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-300"
-                    : "border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-300"
+                    ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-300" :"border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:text-neutral-300"
                 )}
               >
+                <span className="mr-1.5">{opt.icon}</span>
                 {opt.label}
               </button>
             ))}
@@ -175,8 +213,30 @@ export function InputModule({ onSubmit, isGenerating }: InputModuleProps) {
           size="lg"
           className="w-full"
         >
-          {isGenerating ? "Generating Strategy..." : "Generate Marketing Strategy"}
+          {isGenerating ? "Generating Strategy..." : "Generate Marketing Strategy →"}
         </Button>
+      </div>
+
+      {/* Trust indicators */}
+      <div className="flex items-center justify-center gap-6 text-xs text-neutral-700">
+        <span className="flex items-center gap-1.5">
+          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Under 5s generation
+        </span>
+        <span className="flex items-center gap-1.5">
+          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          GPT-4o powered
+        </span>
+        <span className="flex items-center gap-1.5">
+          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Export ready
+        </span>
       </div>
     </motion.div>
   )

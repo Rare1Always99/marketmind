@@ -1,11 +1,9 @@
-"use client"
-
-import { clsx } from "clsx"
-import { forwardRef, type ButtonHTMLAttributes } from "react"
+"use client";
+import { clsx } from "clsx";
+import { forwardRef, type ButtonHTMLAttributes } from "react";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost"
-  size?: "sm" | "md" | "lg"
+  variant?: "primary" | "secondary" | "ghost"; size?:"sm" | "md" | "lg"
   isLoading?: boolean
 }
 

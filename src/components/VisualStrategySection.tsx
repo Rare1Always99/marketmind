@@ -1,7 +1,6 @@
-"use client"
-
-import type { VisualStrategy } from "@/types"
-import { Card } from "./ui/Card"
+"use client";
+import type { VisualStrategy } from "@/types";
+import { Card } from "./ui/Card";
 
 interface VisualStrategySectionProps {
   data: VisualStrategy

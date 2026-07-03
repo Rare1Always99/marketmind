@@ -1,6 +1,5 @@
-import { vi } from "vitest"
-
-vi.mock("framer-motion", () => ({
+import { vi } from "vitest";
+ vi.mock("framer-motion", () => ({
   motion: {
     div: "div",
     span: "span",
